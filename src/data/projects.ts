@@ -98,8 +98,9 @@ export const projects: Project[] = [
     imageAlt: 'הלוגו והשפה הוויזואלית של אלקה',
     href: null,
     featured: false,
-    // ממתין לאישור בכתב מאלקה כהן. הצגה באתר הישן אינה אישור.
-    approved: false,
+    approved: true,
+    approvedAt: '2026-10-01',
+    approvedVia: 'WhatsApp',
   },
   {
     id: 'alkaa-social',
@@ -113,8 +114,9 @@ export const projects: Project[] = [
     imageAlt: 'סדרת פוסטים מעוצבים לאינסטגרם של אלקה',
     href: null,
     featured: false,
-    // ממתין לאישור בכתב מאלקה כהן. הצגה באתר הישן אינה אישור.
-    approved: false,
+    approved: true,
+    approvedAt: '2026-10-01',
+    approvedVia: 'WhatsApp',
   },
   {
     id: 'alumot-social',
