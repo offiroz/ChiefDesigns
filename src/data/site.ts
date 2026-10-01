@@ -17,6 +17,13 @@ export const site = {
     email: 'offiroz@chiefdesigns.co.il',
   },
 
+  /*
+   * תאריך העדכון של שלושת העמודים המשפטיים. מקום אחד, שלושה
+   * עמודים — ביום העלייה לאוויר משנים כאן שורה אחת.
+   * פורמט DD.MM.YYYY.
+   */
+  legalUpdated: '01.10.2026',
+
   /* פרטי עסק גלויים בפוטר — שלב 6 + סעיף 2 ברשימת התיקונים */
   business: {
     legalName: 'אופיר עוז — Chief Designs',
@@ -45,9 +52,12 @@ export const site = {
    *   deploy/nginx/snippets/security-headers.conf — אחרת הדפדפן
    *   יחסום את הסקריפט בשקט ותחשוב שהמעקב עובד כשהוא לא.
    */
+  /*
+   * Google Ads הוסר ב-01.10.2026 — הקמפיינים לא פעילים, ובלי תג
+   * פרסום אין צורך בבאנר עוגיות. המזהה הישן, אם יוחזר יום אחד:
+   * AW-17466147922. להחזרה צריך קודם באנר הסכמה — ראו Analytics.tsx.
+   */
   analytics: {
-    /* הועבר מהאתר הישן */
-    googleAds: 'AW-17466147922',
     /* מזהה הפרויקט מ-clarity.microsoft.com. נטען רק בפרודקשן — ראו Analytics.tsx */
     clarity: 'ssi5g800j7',
   },

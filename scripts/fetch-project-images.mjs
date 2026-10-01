@@ -3,7 +3,7 @@
  * ════════════════════════════════════════════════════════════════
  *  מוריד את תמונות תיק העבודות ל-public/images/projects/.
  *
- *  14 מהתמונות הן אותן תמונות שהאתר הישן הגיש, מחשבון ה-Cloudinary
+ *  10 מהתמונות הן אותן תמונות שהאתר הישן הגיש, מחשבון ה-Cloudinary
  *  של הסטודיו. הן לא יושבות בריפו — הן נמשכות כאן, בזמן הבנייה,
  *  ונפרסות כחלק מהאתר. ככה האתר מגיש הכול מהדומיין של עצמו:
  *  אין דומיין שלישי ב-CSP ואין DNS נוסף לכל ביקור.
@@ -30,15 +30,11 @@ const BASE = 'https://res.cloudinary.com/dy4zfgrmu/image/upload'
 
 /** id (זהה ל-projects.ts) → הנתיב ב-Cloudinary */
 const IMAGES = {
-  'kfar-tikva-names': 'v1773583523/name-changer_i64kfk.png',
-  'carmel-magazine': 'v1773583525/carmelmagazin_wqx9ab.png',
   'alkaa-branding': 'v1782322946/alkaa/logo.png',
   'alkaa-social': 'v1782322947/alkaa/post1.jpg',
-  'cozze-recipe-book': 'v1774970623/JOeR20SFM0q_ibkm7p.webp',
   'chief-bot': 'v1773593087/whatsapp_mocup_z6b1dt.jpg',
   'chef-julie': 'v1774968294/064daef4a3f4e6e4_apjtzp.webp',
   'space-cv': 'v1773583707/Space_CV_rbniyp.png',
-  'event-rsvp': 'v1773583523/hafakothafakot_jsuvlb.png',
   tziluin: 'v1774967609/sjipu1phIM_amttmm.png',
   'music-teacher': 'v1774968786/fTLNcnBSCbO_nbjirs.webp',
   'john-chimuchi': 'v1774966232/6cdd0333af96a38d_rjsfny.jpg',

@@ -5,10 +5,15 @@ export type Project = {
   title: string
   /** שם הלקוח. null = דמו אישי או לקוח שלא אישר שם */
   client: string | null
-  /** 'client' = לקוח אמיתי, 'demo' = דמו אישי/AI. מוצג כתגית על הכרטיס. */
+  /** 'client' = לקוח אמיתי, 'demo' = קונספט/דמו. 'demo' מקבל תגית שקטה "קונספט". */
   kind: ProjectKind
   tags: string[]
   summary: string
+  /**
+   * טקסט ארוך שמופיע רק בחלון הפרויקט, מתחת לתקציר.
+   * אופציונלי — בלעדיו החלון מציג את התמונה הגדולה ואת התקציר.
+   */
+  detail?: string
   /** נתיב תחת public/ (WebP). null = מציג placeholder */
   image: string | null
   /** alt תיאורי — לא "תמונת פרויקט" */
@@ -17,6 +22,10 @@ export type Project = {
   featured: boolean
   /** true = מותר להציג פומבית. ראו הערת האישורים למטה. */
   approved: boolean
+  /** תאריך האישור בכתב, ISO. חובה על כל פרויקט לקוח שמוצג. */
+  approvedAt?: string
+  /** איך האישור התקבל — 'WhatsApp', 'מייל', 'הסכם'. */
+  approvedVia?: string
 }
 
 /*
@@ -41,18 +50,26 @@ export type Project = {
 /*
  * ════════════════════════════════════════════════════════════════
  *  אישורי לקוחות — סעיף 4 ברשימת התיקונים
+ *  עודכן 01.10.2026, לפי ההחלטה המשפטית (סעיף 7 במסמך)
  *
- *  approved: true ניתן כאן רק לשלושה מקרים:
- *    1. פרויקט שכבר היה מוצג באתר הישן הפומבי (5 פרויקטי לקוח).
- *    2. פרויקט של הסטודיו עצמו — אין למי לבקש אישור.
- *    3. אישור מפורש מהלקוח, עם תאריך בהערה ליד השדה.
+ *  הצגה באתר הישן *אינה* אישור. היא הסכמה משתמעת במקרה הטוב,
+ *  ולכן היא כבר לא עילה להצגה. approved: true ניתן כאן לשניים:
  *
- *  פרויקט לקוח בלי אחד מהשלושה נשאר false. הגייט נאכף בקוד,
- *  לא בזיכרון — visibleProjects מסנן, ואין דרך לעקוף אותו.
+ *    1. אישור בכתב מהלקוח. חובה למלא גם approvedAt ו-approvedVia.
+ *       תשובת "מאשר" בוואטסאפ נחשבת אישור בכתב.
+ *    2. פרויקט של הסטודיו עצמו, או קונספט (kind: 'demo') —
+ *       אין למי לבקש אישור.
+ *
+ *  פרויקט לקוח בלי אישור בכתב נשאר false ולא מוצג, נקודה.
+ *  הגייט נאכף בקוד ולא בזיכרון — visibleProjects מסנן, ואין דרך
+ *  לעקוף אותו.
+ *
+ *  לפני בקשת אישור: לוודא שבצילום המסך אין שמות או תמונות של
+ *  אנשים.
  * ════════════════════════════════════════════════════════════════
  */
 export const projects: Project[] = [
-  /* ── בולטים ─────────────────────────────────────────────── */
+  /* ── ראשון בתור (featured — משפיע על הסדר בלבד) ─────────── */
   {
     id: '4dawn',
     title: '4Dawn',
@@ -66,34 +83,6 @@ export const projects: Project[] = [
     href: null,
     featured: true,
     approved: true,
-  },
-  {
-    id: 'kfar-tikva-names',
-    title: 'כלי החלפת שמות',
-    client: 'כפר תקווה',
-    kind: 'client',
-    tags: ['כלי AI'],
-    summary:
-      'כלי להסרת שמות ופרטים מזהים ממסמכים, עם עיבוד מקומי בלבד — שום נתון לא עוזב את המחשב. תמיכה רב-לשונית.',
-    image: '/images/projects/kfar-tikva-names.webp',
-    imageAlt: 'ממשק כלי החלפת השמות של כפר תקווה',
-    href: null,
-    featured: true,
-    approved: true, // היה מוצג באתר הישן
-  },
-  {
-    id: 'carmel-magazine',
-    title: 'מגזין חודשי אינטראקטיבי',
-    client: 'כרמל',
-    kind: 'client',
-    tags: ['עיצוב גרפי'],
-    summary:
-      'מגזין דיגיטלי חודשי מותאם לקוראים עם צרכים מיוחדים — ניווט פשוט, ניגודיות גבוהה וטיפוגרפיה קריאה.',
-    image: '/images/projects/carmel-magazine.webp',
-    imageAlt: 'עמוד מתוך המגזין החודשי האינטראקטיבי',
-    href: null,
-    featured: true,
-    approved: true, // היה מוצג באתר הישן
   },
 
   /* ── לקוחות ─────────────────────────────────────────────── */
@@ -109,7 +98,8 @@ export const projects: Project[] = [
     imageAlt: 'הלוגו והשפה הוויזואלית של אלקה',
     href: null,
     featured: false,
-    approved: true, // היה מוצג באתר הישן
+    // ממתין לאישור בכתב מאלקה כהן. הצגה באתר הישן אינה אישור.
+    approved: false,
   },
   {
     id: 'alkaa-social',
@@ -123,21 +113,8 @@ export const projects: Project[] = [
     imageAlt: 'סדרת פוסטים מעוצבים לאינסטגרם של אלקה',
     href: null,
     featured: false,
-    approved: true, // היה מוצג באתר הישן
-  },
-  {
-    id: 'cozze-recipe-book',
-    title: 'ספר מתכונים לפיצה נפוליטנית',
-    client: 'COZZE',
-    kind: 'client',
-    tags: ['עיצוב גרפי'],
-    summary:
-      'ספר מתכונים מעוצב לטאבון הפיצה של COZZE — עימוד, צילום ואיורים.',
-    image: '/images/projects/cozze-recipe-book.webp',
-    imageAlt: 'עמודים מתוך ספר המתכונים של COZZE',
-    href: null,
-    featured: false,
-    approved: true, // היה מוצג באתר הישן
+    // ממתין לאישור בכתב מאלקה כהן. הצגה באתר הישן אינה אישור.
+    approved: false,
   },
   {
     id: 'alumot-social',
@@ -152,7 +129,9 @@ export const projects: Project[] = [
       'שלושה פוסטים מעוצבים מלוח התוכן של אלומות בעומר — שער קרוסלה, פוסט ציטוט ושקף סיום עם הלוגו',
     href: null,
     featured: false,
-    approved: true, // אושר על ידי העמותה, 27.09.2026
+    approved: true,
+    approvedAt: '2026-09-27',
+    approvedVia: 'WhatsApp',
   },
 
   /* ── מוצרים של הסטודיו ──────────────────────────────────── */
@@ -196,20 +175,6 @@ export const projects: Project[] = [
       'מערכת שמתאימה קורות חיים לתיאורי משרות ומסמנת את הפערים — ניסוי בעיבוד שפה.',
     image: '/images/projects/space-cv.webp',
     imageAlt: 'מסך התוצאות של מערכת Space CV',
-    href: null,
-    featured: false,
-    approved: true,
-  },
-  {
-    id: 'event-rsvp',
-    title: 'מערכת אישורי הגעה לאירועים',
-    client: null,
-    kind: 'demo',
-    tags: ['אתרים', 'אוטומציות'],
-    summary:
-      'אתר אירוע ומערכת ניהול אישורי הגעה — הזמנות, מעקב ורשימת מוזמנים.',
-    image: '/images/projects/event-rsvp.webp',
-    imageAlt: 'מסך ניהול אישורי ההגעה של מערכת האירועים',
     href: null,
     featured: false,
     approved: true,
@@ -285,6 +250,20 @@ export const projects: Project[] = [
 
 /** רק פרויקטים שאושרו להצגה פומבית עולים לאוויר */
 export const visibleProjects = projects.filter((p) => p.approved)
+
+/*
+ * שומר בזמן בנייה: פרויקט לקוח שמוצג חייב אישור בכתב מתועד.
+ * הבנייה נופלת אם מישהו הפך approved ל-true בלי לתעד — עדיף
+ * להיכשל כאן מאשר לגלות את זה אחרי שהעבודה כבר באוויר.
+ */
+for (const p of visibleProjects) {
+  if (p.kind === 'client' && !p.approvedAt) {
+    throw new Error(
+      `פרויקט הלקוח "${p.id}" מסומן approved: true בלי approvedAt. ` +
+        'אישור בכתב חייב להיות מתועד — ראו הערת האישורים למעלה.'
+    )
+  }
+}
 
 export const featuredProjects = visibleProjects.filter((p) => p.featured)
 

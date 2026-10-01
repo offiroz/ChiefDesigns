@@ -100,7 +100,19 @@ export function Contact() {
           </dl>
         </div>
 
-        <form onSubmit={onSubmit} noValidate className="rounded-3xl bg-white p-8">
+        <form
+          onSubmit={onSubmit}
+          noValidate
+          /*
+           * מיסוך Clarity על כל הטופס. שדות קלט ממוסכים אצל Microsoft
+           * בכל מצב ממילא, אבל התכונה הזו מכסה גם טקסט שמוצג בתוך
+           * הטופס — למשל תצוגה מקדימה של הודעת הוואטסאפ. מופיע
+           * במפורש במדיניות הפרטיות.
+           * בדשבורד של Clarity: מצב מיסוך Balanced, לא Relaxed.
+           */
+          data-clarity-mask="true"
+          className="rounded-3xl bg-white p-8"
+        >
           <div>
             <label htmlFor="name" className="font-display font-semibold text-ink-navy">
               שם <span aria-hidden="true" className="text-ink-fuchsia">*</span>
