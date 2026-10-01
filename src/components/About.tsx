@@ -1,7 +1,11 @@
+import { SectionDecor } from '@/components/ui/SectionDecor'
+
 export function About() {
   return (
-    <section id="about" className="section bg-white">
-      <div className="container-content grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+    <section id="about" className="section relative overflow-hidden bg-white">
+      <SectionDecor variant="wave" />
+
+      <div className="container-content relative grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>
           <p className="section-kicker">מי עומד מאחורי זה</p>
           <h2 className="section-title">אודות</h2>

@@ -1,10 +1,13 @@
 import { services } from '@/data/services'
 import { ServiceIcon } from '@/components/ui/ServiceIcon'
+import { SectionDecor } from '@/components/ui/SectionDecor'
 
 export function Services() {
   return (
-    <section id="services" className="section bg-white">
-      <div className="container-content">
+    <section id="services" className="section relative overflow-hidden bg-white">
+      <SectionDecor variant="grid" />
+
+      <div className="container-content relative">
         <p className="section-kicker">מה אנחנו עושים</p>
         <h2 className="section-title">שירותים</h2>
 
