@@ -26,7 +26,7 @@
 export const preloadedFonts = [
   '/fonts/rubik-700-hebrew.woff2', // כותרות הסקשנים
   '/fonts/heebo-400-hebrew.woff2', // גוף הטקסט
-  '/fonts/frank-ruhl-700-hebrew.woff2', // שם הסטודיו בהדר
+  '/fonts/rubik-600-latin.woff2', // שם הסטודיו בהדר (Rubik SemiBold)
 ] as const
 
 /**

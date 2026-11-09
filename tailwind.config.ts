@@ -71,8 +71,8 @@ const config: Config = {
       },
 
       fontFamily: {
-        // שם הסטודיו בלבד
-        logo: ['var(--font-frank)', 'serif'],
+        // שם הסטודיו בלבד — Rubik SemiBold לפי מפרט הסימן (04)
+        logo: ['var(--font-rubik)', 'system-ui', 'sans-serif'],
         // כותרות
         display: ['var(--font-rubik)', 'system-ui', 'sans-serif'],
         // טקסט גוף

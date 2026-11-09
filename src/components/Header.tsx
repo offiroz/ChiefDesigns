@@ -33,13 +33,18 @@ export function Header() {
         aria-label="ניווט ראשי"
         className="container-content flex h-20 items-center justify-between"
       >
-        <Link href="#home" className="flex items-center gap-2.5">
+        <Link href="#home" className="flex items-center gap-3">
           {/*
             סימן הגל. דקורטיבי כאן — הלוגוטייפ שלידו נושא את השם,
             ולכן אין טעם שקורא מסך יקריא אותו פעמיים.
           */}
           <BrandMark size={40} tone="light" className="shrink-0" />
-          <span className="font-logo text-2xl font-bold text-ink-fuchsia">
+          {/*
+            לוגוטייפ לפי מפרט הסימן: Rubik SemiBold, טרקינג 0.012−.
+            30px → גובה cap של כ-21px, והסימן (40) הוא 1.9× ממנו.
+            המרווח (gap-3, ‏12px) הוא 30% מגובה הסימן.
+          */}
+          <span className="font-logo text-[30px] font-semibold leading-none tracking-[-0.012em] text-ink-fuchsia">
             {site.name}
           </span>
         </Link>

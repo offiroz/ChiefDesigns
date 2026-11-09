@@ -9,7 +9,7 @@ export function Footer() {
       <div className="container-content py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <p className="font-logo text-xl font-bold text-on-dark-fuchsia">
+            <p className="font-logo text-xl font-semibold tracking-[-0.012em] text-on-dark-fuchsia">
               Chief Designs
             </p>
             <p className="mt-3 text-sm text-on-dark-muted">{site.tagline}</p>
