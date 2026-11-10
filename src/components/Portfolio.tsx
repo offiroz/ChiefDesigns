@@ -25,8 +25,18 @@ import { visibleProjects, allTags, type Project } from '@/data/projects'
  */
 
 /** שורת התגיות. קונספט מקבל תגית ראשונה, באותו עיצוב בדיוק. */
+/** תגית שקטה לפי סוג הפרויקט. לקוח ופרויקט אישי — בלי תגית. */
+const KIND_LABEL: Partial<Record<Project['kind'], string>> = {
+  demo: 'קונספט',
+  course: 'עבודת קורס',
+}
+
+/** סרגל הסינון מופיע רק כשיש מספיק פרויקטים שהסינון עוזר בהם */
+const SHOW_FILTER_FROM = 7
+
 function TagRow({ p, className = '' }: { p: Project; className?: string }) {
-  const pills = p.kind === 'demo' ? ['קונספט', ...p.tags] : p.tags
+  const kindLabel = KIND_LABEL[p.kind]
+  const pills = kindLabel ? [kindLabel, ...p.tags] : p.tags
   return (
     <ul className={`flex flex-wrap gap-2 ${className}`}>
       {pills.map((t) => (
@@ -101,8 +111,45 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: () => void }) {
   )
 }
 
+/**
+ * הטקסט הארוך של הפרויקט: פסקאות מופרדות בשורה ריקה, ושורות שמתחילות
+ * ב-"• " הופכות לרשימה.
+ */
+function Detail({ text }: { text: string }) {
+  return (
+    <div className="mt-space-sm space-y-space-sm text-body text-ink-muted">
+      {text.split('\n\n').map((block, i) => {
+        const lines = block.split('\n')
+        const bullets = lines.filter((l) => l.startsWith('• '))
+        const lead = lines.filter((l) => !l.startsWith('• '))
+        return (
+          <div key={i}>
+            {lead.length > 0 && <p>{lead.join(' ')}</p>}
+            {bullets.length > 0 && (
+              <ul className="mt-1 list-disc space-y-1 ps-5 marker:text-accent-text">
+                {bullets.map((b) => (
+                  <li key={b}>{b.slice(2)}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
+
+  /* הגלריה: אם אין, התמונה הראשית היא הפריט היחיד */
+  const slides = p.gallery?.length
+    ? p.gallery
+    : p.image
+      ? [{ src: p.image, alt: p.imageAlt }]
+      : []
+  const [slide, setSlide] = useState(0)
+  const current = slides[slide]
 
   useEffect(() => {
     const d = ref.current
@@ -160,10 +207,11 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
       <div className="max-h-[88vh] overflow-y-auto">
         <div className="relative">
           <div className="relative h-[min(58vh,34rem)] bg-surface-page">
-            {p.image ? (
+            {current ? (
               <Image
-                src={p.image}
-                alt={p.imageAlt}
+                key={current.src}
+                src={current.src}
+                alt={current.alt}
                 fill
                 sizes="(max-width: 1024px) 92vw, 60rem"
                 className="object-contain"
@@ -197,6 +245,36 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
           </button>
         </div>
 
+        {slides.length > 1 && (
+          <div className="border-b border-line px-space-lg pb-space-md pt-space-sm sm:px-space-xl">
+            {'caption' in current && current.caption && (
+              <p className="text-caption text-ink-muted" aria-live="polite">
+                {current.caption}
+              </p>
+            )}
+            <ul
+              aria-label="תמונות הפרויקט"
+              className="mt-space-xs flex gap-space-xs overflow-x-auto pb-1"
+            >
+              {slides.map((g, i) => (
+                <li key={g.src} className="shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setSlide(i)}
+                    aria-pressed={i === slide}
+                    aria-label={`תמונה ${i + 1} מתוך ${slides.length}: ${g.alt}`}
+                    className={`relative block h-14 w-20 overflow-hidden rounded-sm border-2 transition-colors ${
+                      i === slide ? 'border-accent-text' : 'border-transparent hover:border-line'
+                    }`}
+                  >
+                    <Image src={g.src} alt="" fill sizes="80px" className="object-cover" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <div className="p-space-lg sm:p-space-xl">
           <h3 id="project-dialog-title" className="text-heading-sm sm:text-heading">
             {p.title}
@@ -206,8 +284,13 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
           )}
 
           <p className="mt-space-sm text-lede text-ink-muted">{p.summary}</p>
-          {p.detail && (
-            <p className="mt-space-sm text-body text-ink-muted">{p.detail}</p>
+          {p.detail && <Detail text={p.detail} />}
+
+          {p.tools && p.tools.length > 0 && (
+            <p className="mt-space-md text-caption text-ink-muted">
+              <span className="font-medium text-ink">כלים: </span>
+              <span dir="ltr">{p.tools.join(' · ')}</span>
+            </p>
           )}
 
           <TagRow p={p} className="mt-space-md" />
@@ -220,6 +303,17 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
             >
               רוצים משהו כזה? בואו נדבר
             </a>
+            {p.links?.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${buttonBase} border border-line px-5 py-2.5 text-body text-ink hover:bg-surface-page`}
+              >
+                {l.label}
+              </a>
+            ))}
             {p.href && (
               <a
                 href={p.href}
@@ -263,11 +357,12 @@ export function Portfolio() {
         <p className="section-kicker">מה כבר עשינו</p>
         <h2 className="section-title">תיק עבודות</h2>
         <p className="section-lede">
-          עבודות לקוח לצד קונספטים שפיתחנו בסטודיו. לחיצה על כרטיס פותחת את
-          הפרויקט בגודל מלא.
+          פרויקטים שפיתחנו בסטודיו, ממיתוג ואריזה ועד אתרים ואפליקציות.
+          לחיצה על כרטיס פותחת את הפרויקט עם כל התמונות.
         </p>
 
-        {/* סינון לפי תגית */}
+        {/* סינון לפי תגית — רק כשיש מספיק פרויקטים */}
+        {visibleProjects.length >= SHOW_FILTER_FROM && (
         <div
           role="group"
           aria-label="סינון פרויקטים לפי תחום"
@@ -293,9 +388,14 @@ export function Portfolio() {
             </button>
           ))}
         </div>
+        )}
 
         {shown.length > 0 ? (
-          <ul className="mt-space-lg grid gap-space-md sm:grid-cols-2 lg:grid-cols-3">
+          <ul
+            className={`mt-space-lg grid gap-space-md sm:grid-cols-2 ${
+              shown.length > 4 ? 'lg:grid-cols-3' : ''
+            }`}
+          >
             {shown.map((p) => (
               <ProjectCard key={p.id} p={p} onOpen={() => setOpenId(p.id)} />
             ))}

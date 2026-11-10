@@ -28,20 +28,13 @@ const OUT_DIR = resolve(ROOT, 'public/images/projects')
 const TRANSFORM = 'f_webp,q_auto:good,w_1400'
 const BASE = 'https://res.cloudinary.com/dy4zfgrmu/image/upload'
 
-/** id (זהה ל-projects.ts) → הנתיב ב-Cloudinary */
-const IMAGES = {
-  'alkaa-branding': 'v1782322946/alkaa/logo.png',
-  'alkaa-social': 'v1782322947/alkaa/post1.jpg',
-  'chief-bot': 'v1773593087/whatsapp_mocup_z6b1dt.jpg',
-  'chef-julie': 'v1774968294/064daef4a3f4e6e4_apjtzp.webp',
-  'space-cv': 'v1773583707/Space_CV_rbniyp.png',
-  tziluin: 'v1774967609/sjipu1phIM_amttmm.png',
-  'music-teacher': 'v1774968786/fTLNcnBSCbO_nbjirs.webp',
-  'john-chimuchi': 'v1774966232/6cdd0333af96a38d_rjsfny.jpg',
-  'protest-postcards':
-    'v1778498036/%D7%9E%D7%97%D7%90%D7%94_%D7%A1%D7%95%D7%A4%D7%99%D7%AA_1_ybppgq.png',
-  'music-shop-flyer': 'v1774966866/OA4D6j5OZIm_ni6tom.jpg',
-}
+/**
+ * id (זהה ל-projects.ts) → הנתיב ב-Cloudinary.
+ *
+ * ריק מאז 10.11.2026: התיק עבר לעבודות מהתיק האישי, וכל התמונות שלהן
+ * יושבות בריפו. הסקריפט נשאר למקרה שפרויקט עתידי יגיע מ-Cloudinary.
+ */
+const IMAGES = {}
 
 /** ניסיון חוזר — רשת שנופלת פעם אחת לא אמורה להפיל בנייה */
 async function download(url, attempts = 3) {
