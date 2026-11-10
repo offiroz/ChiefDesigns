@@ -1,10 +1,11 @@
-import Image from 'next/image'
 import { Button } from '@/components/ui/Button'
 import { site } from '@/data/site'
+import { HeroMark } from '@/components/ui/HeroMark'
 
 /*
  * הירו על הפס הנייבי (surface-inverse), עם הסימן on-dark בגדול: על רקע
- * כהה החוטים האנכיים לבנים, וזה השינוי היחיד בחוק הצבע.
+ * כהה החוטים האנכיים לבנים, וזה השינוי היחיד בחוק הצבע. הסימן נבנה
+ * באנימציית כניסה (HeroMark).
  */
 export function Hero() {
   return (
@@ -37,16 +38,9 @@ export function Hero() {
           </div>
         </div>
 
-        {/* הסימן: רגע מותג, דקורטיבי — השם כבר בראש האתר */}
+        {/* הסימן: רגע מותג, דקורטיבי — השם כבר בראש האתר. האריגה נבנית בכניסה */}
         <div aria-hidden="true" className="flex justify-center lg:justify-end">
-          <Image
-            src="/brand/chief-mark-on-dark.svg"
-            alt=""
-            width={320}
-            height={320}
-            priority
-            className="h-36 w-36 sm:h-48 sm:w-48 lg:h-[260px] lg:w-[260px]"
-          />
+          <HeroMark className="h-36 w-36 sm:h-48 sm:w-48 lg:h-[260px] lg:w-[260px]" />
         </div>
       </div>
     </section>
