@@ -1,9 +1,14 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { preloadedFonts } from '@/lib/fonts'
 import { site } from '@/data/site'
 import { Analytics } from '@/components/Analytics'
 import '@/styles/fonts.css'
 import './globals.css'
+
+/* צבע הדפדפן בנייד: הפס הנייבי של ראש האתר */
+export const viewport: Viewport = {
+  themeColor: '#273E47',
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -22,7 +27,7 @@ export const metadata: Metadata = {
     'עמק יזרעאל',
   ],
   authors: [{ name: 'אופיר עוז' }],
-  creator: 'Chief Designs',
+  creator: site.name,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -36,7 +41,7 @@ export const metadata: Metadata = {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Chief Designs — סטודיו לעיצוב ופיתוח דיגיטלי',
+        alt: `${site.name} — סטודיו לעיצוב גרפי ודיגיטלי`,
       },
     ],
   },
@@ -57,6 +62,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: site.name,
+  legalName: site.business.legalName,
   description: site.description,
   url: site.url,
   telephone: site.contact.phoneIntl,
@@ -103,8 +109,8 @@ export default function RootLayout({
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-[100]
-                     focus:rounded-lg focus:bg-ink-fuchsia focus:px-5 focus:py-3
-                     focus:text-white focus:font-semibold"
+                     focus:rounded-sm focus:bg-accent-text focus:px-5 focus:py-3
+                     focus:font-display focus:font-semibold focus:text-on-accent"
         >
           דילוג לתוכן הראשי
         </a>

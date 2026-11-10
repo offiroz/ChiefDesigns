@@ -24,9 +24,8 @@
  * שלושתם ביחד ~31KB.
  */
 export const preloadedFonts = [
-  '/fonts/rubik-700-hebrew.woff2', // כותרות הסקשנים
-  '/fonts/heebo-400-hebrew.woff2', // גוף הטקסט
-  '/fonts/rubik-600-latin.woff2', // שם הסטודיו בהדר (Rubik SemiBold)
+  '/fonts/rubik-600-hebrew.woff2', // כותרות (Rubik 600)
+  '/fonts/heebo-300-hebrew.woff2', // טקסט רץ (Heebo 300)
 ] as const
 
 /**

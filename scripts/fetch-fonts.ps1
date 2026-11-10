@@ -29,9 +29,8 @@ $UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
 
 # Exactly the weights used in src/lib/fonts.ts
 $families = @(
-  @{ slug = 'rubik';      query = 'Rubik:wght@500;600;700' },
-  @{ slug = 'heebo';      query = 'Heebo:wght@400;500;700' },
-  @{ slug = 'frank-ruhl'; query = 'Frank+Ruhl+Libre:wght@700' }
+  @{ slug = 'rubik';      query = 'Rubik:wght@400;500;600' },
+  @{ slug = 'heebo';      query = 'Heebo:wght@300;400;500' }
 )
 $wantedSubsets = @('hebrew', 'latin')
 
@@ -104,7 +103,6 @@ foreach ($face in $faces) {
 [void]$sb.AppendLine(':root {')
 [void]$sb.AppendLine("  --font-rubik: 'Rubik', system-ui, -apple-system, sans-serif;")
 [void]$sb.AppendLine("  --font-heebo: 'Heebo', system-ui, -apple-system, sans-serif;")
-[void]$sb.AppendLine("  --font-frank: 'Frank Ruhl Libre', Georgia, 'Times New Roman', serif;")
 [void]$sb.AppendLine('}')
 
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)

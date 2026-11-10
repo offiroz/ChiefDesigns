@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { site } from '@/data/site'
+import { buttonBase, buttonVariants } from '@/components/ui/Button'
 
 /*
  * באתר סטטי אין צד שרת, ולכן הטופס לא "נשלח" — הוא מרכיב הודעה
@@ -56,42 +57,37 @@ export function Contact() {
   }
 
   const field =
-    'mt-2 w-full rounded-xl border border-border bg-white px-4 py-3 text-ink-navy ' +
-    'placeholder:text-ink-muted/60 min-h-[44px]'
+    'mt-space-xs w-full rounded-sm border border-line bg-surface-card px-space-md py-space-sm ' +
+    'text-lede text-ink min-h-[44px]'
 
   return (
-    <section id="contact" className="section bg-surface-navy on-navy">
-      <div className="container-content grid gap-12 lg:grid-cols-2">
+    <section id="contact" className="section">
+      <div className="container-content grid gap-space-xl lg:grid-cols-2">
         <div>
-          <p className="mb-3 font-display text-sm font-semibold uppercase
-                        tracking-widest text-on-dark-teal">
-            נעים להכיר
-          </p>
-          <h2 className="text-3xl font-display font-bold text-white sm:text-4xl">
-            צור קשר
-          </h2>
-          <p className="mt-4 text-lg text-on-dark-muted">
+          <p className="section-kicker">נעים להכיר</p>
+          <h2 className="section-title">צור קשר</h2>
+          <p className="section-lede">
             מוזמנים לכתוב, להתקשר או פשוט לשלוח הודעה בוואטסאפ. עונים מהר.
           </p>
 
-          <dl className="mt-10 space-y-4">
+          <dl className="mt-space-lg space-y-space-md">
             <div>
-              <dt className="text-sm text-on-dark-muted">טלפון</dt>
+              <dt className="text-body text-ink">טלפון</dt>
               <dd>
                 <a
                   href={`tel:${site.contact.phoneIntl}`}
-                  className="text-lg font-semibold text-on-dark-fuchsia underline underline-offset-4"
+                  className="font-display text-title text-accent-text underline decoration-2 underline-offset-4"
                 >
                   {site.contact.phone}
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="text-sm text-on-dark-muted">מייל</dt>
+              <dt className="text-body text-ink">מייל</dt>
               <dd>
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className="text-lg font-semibold text-on-dark-fuchsia underline underline-offset-4"
+                  className="font-display text-title text-accent-text underline decoration-2 underline-offset-4"
                 >
                   {site.contact.email}
                 </a>
@@ -111,11 +107,11 @@ export function Contact() {
            * בדשבורד של Clarity: מצב מיסוך Balanced, לא Relaxed.
            */
           data-clarity-mask="true"
-          className="rounded-3xl bg-white p-8"
+          className="card p-space-lg sm:p-space-xl"
         >
           <div>
-            <label htmlFor="name" className="font-display font-semibold text-ink-navy">
-              שם <span aria-hidden="true" className="text-ink-fuchsia">*</span>
+            <label htmlFor="name" className="font-display text-body font-semibold text-ink">
+              שם <span aria-hidden="true" className="text-accent-text">*</span>
             </label>
             <input
               id="name"
@@ -130,15 +126,15 @@ export function Contact() {
               className={field}
             />
             {errors.name && (
-              <p id="name-error" role="alert" className="mt-2 text-sm font-medium text-ink-fuchsia">
+              <p id="name-error" role="alert" className="mt-space-xs text-body font-medium text-accent-text">
                 {errors.name}
               </p>
             )}
           </div>
 
-          <div className="mt-5">
-            <label htmlFor="email" className="font-display font-semibold text-ink-navy">
-              מייל <span aria-hidden="true" className="text-ink-fuchsia">*</span>
+          <div className="mt-space-md">
+            <label htmlFor="email" className="font-display text-body font-semibold text-ink">
+              מייל <span aria-hidden="true" className="text-accent-text">*</span>
             </label>
             <input
               id="email"
@@ -154,15 +150,15 @@ export function Contact() {
               className={`${field} text-start`}
             />
             {errors.email && (
-              <p id="email-error" role="alert" className="mt-2 text-sm font-medium text-ink-fuchsia">
+              <p id="email-error" role="alert" className="mt-space-xs text-body font-medium text-accent-text">
                 {errors.email}
               </p>
             )}
           </div>
 
-          <div className="mt-5">
-            <label htmlFor="message" className="font-display font-semibold text-ink-navy">
-              במה אפשר לעזור? <span aria-hidden="true" className="text-ink-fuchsia">*</span>
+          <div className="mt-space-md">
+            <label htmlFor="message" className="font-display text-body font-semibold text-ink">
+              במה אפשר לעזור? <span aria-hidden="true" className="text-accent-text">*</span>
             </label>
             <textarea
               id="message"
@@ -176,7 +172,7 @@ export function Contact() {
               className={field}
             />
             {errors.message && (
-              <p id="message-error" role="alert" className="mt-2 text-sm font-medium text-ink-fuchsia">
+              <p id="message-error" role="alert" className="mt-space-xs text-body font-medium text-accent-text">
                 {errors.message}
               </p>
             )}
@@ -198,14 +194,12 @@ export function Contact() {
 
           <button
             type="submit"
-            className="mt-7 inline-flex min-h-[44px] w-full items-center justify-center
-                       rounded-xl bg-ink-fuchsia px-7 py-3.5 font-display text-lg
-                       font-semibold text-white transition-colors hover:bg-[#8F2241]"
+            className={`${buttonBase} ${buttonVariants.primary} mt-space-lg w-full px-6 py-3 text-lede`}
           >
             שליחה בוואטסאפ
           </button>
 
-          <p className="mt-4 text-center text-sm text-ink-muted">
+          <p className="mt-space-sm text-center text-caption text-ink-muted">
             הכפתור פותח את וואטסאפ עם ההודעה מוכנה — אפשר לערוך לפני השליחה.
           </p>
         </form>

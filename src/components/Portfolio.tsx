@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
+import { buttonBase, buttonVariants } from '@/components/ui/Button'
 import { visibleProjects, allTags, type Project } from '@/data/projects'
 
 /*
@@ -31,7 +32,7 @@ function TagRow({ p, className = '' }: { p: Project; className?: string }) {
       {pills.map((t) => (
         <li
           key={t}
-          className="rounded-md bg-muted px-2.5 py-1 text-xs text-ink-muted"
+          className="rounded-pill border border-line px-2.5 py-0.5 text-caption text-ink-muted"
         >
           {t}
         </li>
@@ -43,8 +44,8 @@ function TagRow({ p, className = '' }: { p: Project; className?: string }) {
 function Thumb({ p, zoom }: { p: Project; zoom: boolean }) {
   if (!p.image) {
     return (
-      <div className="flex h-full items-center justify-center bg-brand-gradient-soft">
-        <span className="text-sm font-medium text-ink-muted">תמונה בקרוב</span>
+      <div className="flex h-full items-center justify-center bg-surface-page">
+        <span className="text-caption text-ink">תמונה בקרוב</span>
       </div>
     )
   }
@@ -68,34 +69,32 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: () => void }) {
         type="button"
         onClick={onOpen}
         aria-haspopup="dialog"
-        className="group block w-full overflow-hidden rounded-2xl border border-border
-                   bg-white text-start transition-all duration-300
-                   hover:-translate-y-1 hover:border-surface-fuchsia hover:shadow-lg"
+        className="card group block w-full overflow-hidden text-start
+                   transition-[border-color,transform] duration-300
+                   hover:-translate-y-0.5 hover:border-brand-fuchsia"
       >
-        <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+        <div className="relative aspect-[4/3] overflow-hidden bg-surface-page">
           <Thumb p={p} zoom />
           {/* רמז שיש מה לפתוח — מופיע רק בהובר/פוקוס */}
           <span
             aria-hidden="true"
-            className="absolute bottom-3 end-3 rounded-full bg-ink-navy/85 px-3 py-1.5
-                       text-xs font-semibold text-white opacity-0 transition-opacity
+            className="absolute bottom-3 end-3 rounded-pill bg-brand-navy/90 px-3 py-1.5
+                       text-caption font-medium text-white opacity-0 transition-opacity
                        duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
           >
             להגדלה
           </span>
         </div>
 
-        <div className="p-6">
-          <h3 className="text-xl font-display font-bold text-ink-navy">
-            {p.title}
-          </h3>
+        <div className="p-space-lg">
+          <h3 className="text-title">{p.title}</h3>
           {p.client && (
-            <p className="mt-1 text-sm font-medium text-ink-teal">{p.client}</p>
+            <p className="mt-1 text-body font-medium text-teal-text">{p.client}</p>
           )}
 
-          <p className="mt-3 leading-relaxed text-ink-muted">{p.summary}</p>
+          <p className="mt-space-xs text-body text-ink-muted">{p.summary}</p>
 
-          <TagRow p={p} className="mt-4" />
+          <TagRow p={p} className="mt-space-sm" />
         </div>
       </button>
     </li>
@@ -154,13 +153,13 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
       ref={ref}
       onClick={onBackdrop}
       aria-labelledby="project-dialog-title"
-      className="m-auto w-[min(60rem,92vw)] max-w-none rounded-3xl bg-white p-0
-                 text-ink-navy shadow-2xl backdrop:bg-ink-navy/70
+      className="m-auto w-[min(60rem,92vw)] max-w-none rounded-lg bg-surface-card p-0
+                 text-ink shadow-2xl backdrop:bg-brand-navy/70
                  backdrop:backdrop-blur-sm"
     >
       <div className="max-h-[88vh] overflow-y-auto">
         <div className="relative">
-          <div className="relative h-[min(58vh,34rem)] bg-muted">
+          <div className="relative h-[min(58vh,34rem)] bg-surface-page">
             {p.image ? (
               <Image
                 src={p.image}
@@ -170,10 +169,8 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
                 className="object-contain"
               />
             ) : (
-              <div className="flex h-full items-center justify-center bg-brand-gradient-soft">
-                <span className="text-sm font-medium text-ink-muted">
-                  תמונה בקרוב
-                </span>
+              <div className="flex h-full items-center justify-center bg-surface-page">
+                <span className="text-caption text-ink">תמונה בקרוב</span>
               </div>
             )}
           </div>
@@ -183,8 +180,7 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
             onClick={onClose}
             aria-label="סגירת חלון הפרויקט"
             className="absolute top-4 end-4 flex h-11 w-11 items-center justify-center
-                       rounded-full bg-white/95 text-ink-navy shadow-md
-                       transition-colors hover:bg-white"
+                       rounded-pill bg-surface-card text-ink shadow-md"
           >
             <svg
               viewBox="0 0 24 24"
@@ -201,33 +197,26 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
           </button>
         </div>
 
-        <div className="p-7 sm:p-9">
-          <h3
-            id="project-dialog-title"
-            className="text-2xl font-display font-bold text-ink-navy sm:text-3xl"
-          >
+        <div className="p-space-lg sm:p-space-xl">
+          <h3 id="project-dialog-title" className="text-heading-sm sm:text-heading">
             {p.title}
           </h3>
           {p.client && (
-            <p className="mt-1 font-medium text-ink-teal">{p.client}</p>
+            <p className="mt-1 text-body font-medium text-teal-text">{p.client}</p>
           )}
 
-          <p className="mt-4 text-lg leading-relaxed text-ink-muted">
-            {p.summary}
-          </p>
+          <p className="mt-space-sm text-lede text-ink-muted">{p.summary}</p>
           {p.detail && (
-            <p className="mt-4 leading-relaxed text-ink-muted">{p.detail}</p>
+            <p className="mt-space-sm text-body text-ink-muted">{p.detail}</p>
           )}
 
-          <TagRow p={p} className="mt-6" />
+          <TagRow p={p} className="mt-space-md" />
 
-          <div className="mt-8 flex flex-wrap gap-3 border-t border-border pt-6">
+          <div className="mt-space-lg flex flex-wrap gap-space-sm border-t border-line pt-space-lg">
             <a
               href="#contact"
               onClick={goContact}
-              className="inline-flex min-h-[44px] items-center rounded-xl bg-ink-fuchsia
-                         px-5 py-2.5 font-semibold text-white transition-opacity
-                         hover:opacity-90"
+              className={`${buttonBase} ${buttonVariants.primary} px-5 py-2.5 text-body`}
             >
               רוצים משהו כזה? בואו נדבר
             </a>
@@ -236,9 +225,7 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center rounded-xl border
-                           border-border px-5 py-2.5 font-semibold text-ink-navy
-                           transition-colors hover:bg-muted"
+                className={`${buttonBase} border border-line px-5 py-2.5 text-body text-ink hover:bg-surface-page`}
               >
                 לצפייה בפרויקט
               </a>
@@ -264,16 +251,18 @@ export function Portfolio() {
   const close = useCallback(() => setOpenId(null), [])
 
   const tabClass = (active: boolean) =>
-    `min-h-[44px] rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
-      active ? 'bg-ink-fuchsia text-white' : 'bg-white text-ink-navy hover:bg-white/60'
+    `min-h-[44px] rounded-pill px-space-md py-space-xs font-display text-body font-medium transition-colors ${
+      active
+        ? 'bg-accent-text text-on-accent'
+        : 'border border-line bg-surface-card text-ink hover:border-accent-text'
     }`
 
   return (
-    <section id="portfolio" className="section bg-muted/40">
+    <section id="portfolio" className="section">
       <div className="container-content">
         <p className="section-kicker">מה כבר עשינו</p>
         <h2 className="section-title">תיק עבודות</h2>
-        <p className="mt-4 max-w-2xl text-ink-muted">
+        <p className="section-lede">
           עבודות לקוח לצד קונספטים שפיתחנו בסטודיו. לחיצה על כרטיס פותחת את
           הפרויקט בגודל מלא.
         </p>
@@ -282,7 +271,7 @@ export function Portfolio() {
         <div
           role="group"
           aria-label="סינון פרויקטים לפי תחום"
-          className="mt-8 flex flex-wrap gap-2"
+          className="mt-space-lg flex flex-wrap gap-space-xs"
         >
           <button
             type="button"
@@ -306,14 +295,13 @@ export function Portfolio() {
         </div>
 
         {shown.length > 0 ? (
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-space-lg grid gap-space-md sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((p) => (
               <ProjectCard key={p.id} p={p} onOpen={() => setOpenId(p.id)} />
             ))}
           </ul>
         ) : (
-          <p className="mt-10 rounded-2xl border border-dashed border-border
-                        bg-white p-10 text-center text-ink-muted">
+          <p className="card mt-space-lg border-dashed p-space-xl text-center text-body text-ink-muted">
             אין עדיין פרויקטים שאושרו להצגה בתגית הזו.
           </p>
         )}

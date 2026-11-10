@@ -3,52 +3,58 @@
 @tailwind utilities;
 
 /*
- * משתני shadcn/ui, ממופים לטוקני Chief Designs.
- * ערכי HSL בלי פסיקים — הפורמט ש-shadcn מצפה לו.
+ * Chief Studios — צבעי הממשק, מ-tokens.json של מערכת העיצוב.
+ * מצב כהה מתחלף לבד לפי הגדרת המערכת של הגולש. צבעי המותג (brand-*)
+ * לא משתנים, והם מוגדרים ישירות ב-tailwind.config.ts.
  */
 @layer base {
   :root {
-    --background: 0 0% 100%;              /* לבן */
-    --foreground: 198 28% 22%;            /* #273E47 */
+    color-scheme: light;
+    --surface-page: #F1F5F6;
+    --surface-card: #FFFFFF;
+    --surface-inverse: #273E47;
+    --line: #DCE5E8;
+    --ink: #273E47;          /* 10.3:1 על page */
+    --ink-muted: #5E7480;    /* 4.9:1 על card בלבד */
+    --accent-text: #A82A4C;  /* 6.8:1 על לבן */
+    --teal-text: #00706A;    /* 6.0:1 על לבן */
+    --on-accent: #FFFFFF;    /* טקסט על מילוי accent-text: 6.8:1 */
+  }
 
-    --primary: 342 60% 41%;               /* #A82A4C — ink.fuchsia */
-    --primary-foreground: 0 0% 100%;      /* לבן, 6.77:1 */
-
-    --secondary: 176 100% 22%;            /* #00706A — ink.teal */
-    --secondary-foreground: 0 0% 100%;
-
-    --accent: 174 100% 43%;               /* #00D9C0 — surface.teal */
-    --accent-foreground: 198 28% 22%;     /* נייבי, 6.26:1 */
-
-    --muted: 200 14% 96%;
-    --muted-foreground: 199 16% 35%;      /* #4A5C66 */
-
-    --border: 200 14% 88%;
-    --input: 200 14% 88%;
-    --ring: 342 60% 41%;                  /* פוקסיה כהה — טבעת פוקוס */
-
-    --radius: 0.75rem;
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface-page: #152228;
+      --surface-card: #1E323A;
+      --surface-inverse: #101C21;
+      --line: #31505C;
+      --ink: #F2F7F8;        /* 15:1 על page */
+      --ink-muted: #93AEB8;  /* 5.7:1 על card */
+      --accent-text: #FF9EB5;/* 6.9:1 על card */
+      --teal-text: #00D9C0;  /* 7.4:1 על card */
+      --on-accent: #152228;  /* 8.4:1 על #FF9EB5 */
+    }
   }
 }
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-line;
   }
 
   html {
     scroll-behavior: smooth;
-    /* עוגן מתחת ל-header הדביק, כדי שכותרת הסקשן לא תיחתך */
+    /* עוגן מתחת לראש האתר הדביק, כדי שכותרת הסקשן לא תיחתך */
     scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-background text-ink-navy font-sans antialiased;
+    @apply bg-surface-page font-sans text-body text-ink antialiased;
     text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4 {
-    @apply font-display font-bold text-ink-navy;
+    @apply font-display text-ink;
     text-wrap: balance;
   }
 
@@ -57,82 +63,92 @@
   }
 
   /*
-   * פוקוס גלוי בכל אלמנט אינטראקטיבי.
-   * לא מסתירים את ה-outline — דרישת נגישות, סעיף בשלב 6.
+   * פוקוס גלוי בכל אלמנט אינטראקטיבי. לא מסתירים את ה-outline.
    */
   :focus-visible {
-    @apply outline-none ring-2 ring-ink-fuchsia ring-offset-2 ring-offset-white rounded-sm;
+    @apply rounded-sm outline-none ring-2 ring-accent-text ring-offset-2 ring-offset-surface-page;
   }
 
-  /* על רקע כהה הטבעת צריכה להיות בהירה כדי להיראות */
-  .on-navy :focus-visible {
-    @apply ring-on-dark-fuchsia ring-offset-surface-navy;
+  /* על הפס הנייבי הטבעת צריכה להיות בהירה כדי להיראות */
+  .on-inverse :focus-visible {
+    @apply ring-on-inverse-accent ring-offset-surface-inverse;
   }
 }
 
 @layer components {
   .container-content {
-    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+    @apply mx-auto w-full max-w-content px-space-md sm:px-8;
   }
 
+  /* ריווח בין סקשנים: space-xl כפול, ובטלפון space-lg כפול */
   .section {
-    @apply scroll-mt-20 py-20 sm:py-28;
+    @apply scroll-mt-20 py-12 sm:py-[72px];
   }
 
-  .section-title {
-    @apply text-3xl sm:text-4xl font-display font-bold text-ink-navy;
-  }
-
+  /* eyebrow מעל כותרת, ב-accent-text */
   .section-kicker {
-    @apply mb-3 text-sm font-semibold uppercase tracking-widest text-ink-fuchsia;
+    @apply mb-space-xs font-display text-eyebrow uppercase text-accent-text;
   }
 
-  /* עמודים משפטיים — טיפוגרפיה ארוכה וקריאה */
+  /* h2 של סקשן: heading, ובטלפון 21px */
+  .section-title {
+    @apply font-display text-heading-sm text-ink sm:text-heading;
+  }
+
+  /* פסקת פתיחה על רקע העמוד: lede ב-ink. ink-muted לא עובר על page */
+  .section-lede {
+    @apply mt-space-sm max-w-[60ch] text-lede text-ink;
+  }
+
+  /* כרטיס: card על page, קו דק, radius-md */
+  .card {
+    @apply rounded-md border border-line bg-surface-card;
+  }
+
+  /* עמודים משפטיים */
   .legal-prose {
-    @apply text-lg leading-relaxed text-ink-muted;
+    @apply text-lede text-ink;
   }
   .legal-prose h2 {
-    @apply mt-12 mb-4 text-2xl font-display font-bold text-ink-navy;
+    @apply mb-space-sm mt-10 font-display text-heading-sm text-ink;
   }
   .legal-prose h3 {
-    @apply mt-8 mb-3 text-xl font-display font-semibold text-ink-navy;
+    @apply mb-space-xs mt-8 font-display text-title text-ink;
   }
   .legal-prose p {
-    @apply mb-4;
+    @apply mb-space-md;
   }
   .legal-prose ul {
-    @apply mb-4 space-y-2 ps-6;
+    @apply mb-space-md space-y-space-xs ps-6;
     list-style: disc;
   }
   .legal-prose li::marker {
-    color: #A82A4C;
+    color: var(--accent-text);
   }
   .legal-prose a {
-    @apply text-ink-fuchsia underline underline-offset-4 decoration-2;
+    @apply text-accent-text underline decoration-2 underline-offset-4;
   }
   .legal-prose strong {
-    @apply font-semibold text-ink-navy;
+    @apply font-medium text-ink;
   }
   .legal-prose dl {
-    @apply mb-4 space-y-1;
+    @apply mb-space-md space-y-1;
   }
   .legal-prose dt {
-    @apply font-semibold text-ink-navy;
+    @apply font-medium text-ink;
   }
 
   /*
-   * לינק בתוך טקסט: קו תחתון חובה.
-   * צבע לבדו אינו מספיק — WCAG 1.4.1.
+   * לינק בתוך טקסט: קו תחתון חובה. צבע לבדו אינו מספיק (WCAG 1.4.1).
    */
   .link-inline {
-    @apply text-ink-fuchsia underline underline-offset-4 decoration-2
-           hover:decoration-4 transition-[text-decoration-thickness];
+    @apply text-accent-text underline decoration-2 underline-offset-4
+           transition-[text-decoration-thickness] hover:decoration-4;
   }
 }
 
 /*
- * כיבוד prefers-reduced-motion.
- * חל על כל האתר, כולל אנימציית הלוגו כשתיכנס (שלב 4).
+ * כיבוד prefers-reduced-motion בכל האתר.
  */
 @media (prefers-reduced-motion: reduce) {
   html {

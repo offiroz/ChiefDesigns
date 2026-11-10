@@ -15,19 +15,16 @@ export function LegalPage({
     <>
       <Header />
       <main id="main">
-        <div className="bg-surface-navy pt-32 pb-16 on-navy">
-          <div className="container-content">
-            <h1 className="text-3xl font-display font-bold text-white sm:text-5xl">
-              {title}
-            </h1>
-            <p className="mt-4 text-on-dark-muted">
-              עודכן לאחרונה: <time dateTime={updated.split('.').reverse().join('-')}>{updated}</time>
-            </p>
-          </div>
+        <div className="container-content max-w-3xl pb-space-lg pt-28">
+          <h1 className="text-display-sm sm:text-display">{title}</h1>
+          <p className="mt-space-xs text-body text-ink">
+            עודכן לאחרונה:{' '}
+            <time dateTime={updated.split('.').reverse().join('-')}>{updated}</time>
+          </p>
         </div>
 
-        <article className="container-content max-w-3xl py-16">
-          <div className="legal-prose">{children}</div>
+        <article className="container-content max-w-3xl pb-12 sm:pb-[72px]">
+          <div className="card legal-prose p-space-lg sm:p-space-xl">{children}</div>
         </article>
       </main>
       <Footer />

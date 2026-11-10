@@ -1,10 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { site } from '@/data/site'
-import { BrandMark } from '@/components/ui/BrandMark'
 
+/*
+ * ראש האתר: הפס הנייבי (surface-inverse) והלוקאפ האופקי on-dark.
+ * הלוקאפ הוא קובץ צורות (הסמליל לא מוקלד בפונט), ותמיד LTR.
+ * שטח מוגן: רבע מגובה הסימן. בגובה 32px זה 8px, והפס (64px) נותן 16.
+ */
 export function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -25,30 +30,23 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-shadow duration-300 ${
-        scrolled ? 'bg-white/95 shadow-md backdrop-blur' : 'bg-white/80 backdrop-blur'
+      className={`on-inverse fixed inset-x-0 top-0 z-50 bg-surface-inverse transition-shadow duration-300 ${
+        scrolled ? 'shadow-lg shadow-black/20' : ''
       }`}
     >
       <nav
         aria-label="ניווט ראשי"
-        className="container-content flex h-20 items-center justify-between"
+        className="container-content flex h-16 items-center justify-between"
       >
-        <Link href="#home" dir="ltr" className="flex items-center gap-2">
-          {/*
-            סימן הגל. דקורטיבי כאן — הלוגוטייפ שלידו נושא את השם,
-            ולכן אין טעם שקורא מסך יקריא אותו פעמיים.
-          */}
-          <BrandMark size={48} tone="light" className="shrink-0" />
-          {/*
-            לוקאפ לפי מפרט הסימן ולפי ערכת המותג: הסימן משמאל לשם גם
-            בדף RTL (dir="ltr" על הקישור), Rubik SemiBold, טרקינג 0.012−.
-            הציור של הסימן תופס 0.64 מהריבוע: ב-48px הוא כ-31px גובה,
-            פי 1.9 מגובה ה-cap של טקסט 23px. המרווח (כ-9px עם השוליים
-            של הציור) הוא 30% מגובה הסימן.
-          */}
-          <span className="font-logo text-[23px] font-semibold leading-none tracking-[-0.012em] text-ink-fuchsia">
-            {site.name}
-          </span>
+        <Link href="#home" className="flex shrink-0 items-center rounded-sm py-space-xs">
+          <Image
+            src="/brand/chief-lockup-horizontal-on-dark.svg"
+            alt={`${site.name} — לעמוד הבית`}
+            width={160}
+            height={32}
+            priority
+            className="h-8 w-auto"
+          />
         </Link>
 
         {/* דסקטופ */}
@@ -57,8 +55,8 @@ export function Header() {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="rounded-lg px-4 py-2 font-display font-medium text-ink-navy
-                           transition-colors hover:text-ink-fuchsia"
+                className="rounded-sm px-space-sm py-space-xs font-display text-body font-medium
+                           text-on-inverse-muted transition-colors hover:text-on-inverse"
               >
                 {item.label}
               </Link>
@@ -73,28 +71,36 @@ export function Header() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? 'סגירת התפריט' : 'פתיחת התפריט'}
-          className="flex h-11 w-11 items-center justify-center rounded-lg
-                     text-ink-navy md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-sm text-on-inverse md:hidden"
         >
-          <span aria-hidden="true" className="text-2xl leading-none">
-            {open ? '✕' : '☰'}
-          </span>
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            {open ? <path d="M6 6 18 18M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
         </button>
       </nav>
 
       <div
         id="mobile-nav"
         hidden={!open}
-        className="border-t border-border bg-white md:hidden"
+        className="border-t border-white/10 bg-surface-inverse md:hidden"
       >
-        <ul className="container-content py-2">
+        <ul className="container-content py-space-xs">
           {site.nav.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-lg px-4 py-3 font-display font-medium
-                           text-ink-navy hover:bg-muted"
+                className="block rounded-sm px-space-md py-space-sm font-display text-lede font-medium
+                           text-on-inverse hover:bg-white/10"
               >
                 {item.label}
               </Link>

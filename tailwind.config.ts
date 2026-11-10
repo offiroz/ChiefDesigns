@@ -1,15 +1,20 @@
 import type { Config } from 'tailwindcss'
 
 /**
- * Chief Designs — טוקני צבע
+ * Chief Studios — טוקנים
  *
- * הפלטה מפוצלת לשניים, לפי החלטת שלב 1 בתכנית העבודה:
+ * הכל מגיע ממערכת העיצוב של Chief Studios (tokens.json). שום ערך לא הומצא.
  *
- *   surface.*  — צבעי שטח. רקעים, גרדיאנטים, אלמנטים דקורטיביים. אסור כטקסט.
- *   ink.*      — צבעי טקסט. כל אחד נבדק מול WCAG AA ועובר.
+ *   brand.*    — צבעי הסימן ורגעי מותג. לא משתנים במצב כהה.
+ *   surface.*  — רקעים: page (העמוד), card (כרטיסים), inverse (הפס הנייבי:
+ *                ראש האתר, פוטר, הירו).
+ *   ink.*      — טקסט על page ועל card. ink-muted רק על card: על page יוצא
+ *                4.46:1, מתחת לסף.
+ *   accent-text / teal-text — מבטא בטקסט. brand-turquoise אף פעם לא טקסט
+ *                על לבן (1.8:1), ו-brand-fuchsia כטקסט רק מ-24px.
+ *   on-inverse.* — טקסט על surface-inverse.
  *
- * כלל הברזל: surface.fuchsia לעולם לא כטקסט (3.51:1 על לבן, 3.20:1 על נייבי).
- * לטקסט/לינק/CTA בפוקסיה משתמשים ב-ink.fuchsia.
+ * צבעי הממשק הם משתני CSS (src/app/globals.css) ומתחלפים לבד במצב כהה.
  */
 
 const config: Config = {
@@ -17,79 +22,71 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // ---- צבעי שטח (לא טקסט) ----
-        surface: {
-          fuchsia: '#E75480',       // ראשי — רקעים וגרדיאנטים
-          'fuchsia-deep': '#DE4F6E', // סוף גרדיאנט בלבד
-          orange: '#FE9920',
-          teal: '#00D9C0',
+        brand: {
           navy: '#273E47',
+          turquoise: '#00D9C0',
+          fuchsia: '#E75480',
           white: '#FFFFFF',
         },
-
-        // ---- צבעי טקסט (נבדקו מול WCAG AA) ----
+        surface: {
+          page: 'var(--surface-page)',
+          card: 'var(--surface-card)',
+          inverse: 'var(--surface-inverse)',
+        },
+        line: 'var(--line)',
         ink: {
-          fuchsia: '#A82A4C',  // 6.77:1 על לבן
-          teal: '#00706A',     // 5.96:1 על לבן
-          orange: '#A85E00',   // 4.92:1 על לבן
-          navy: '#273E47',     // 11.25:1 על לבן
-          muted: '#4A5C66',    //  7.2:1 על לבן — טקסט משני
+          DEFAULT: 'var(--ink)',
+          muted: 'var(--ink-muted)',
         },
-
-        // ---- טקסט על רקע נייבי ----
-        'on-dark': {
-          fuchsia: '#FF9EB5',  // 5.79:1 על נייבי
-          teal: '#00D9C0',     // 6.26:1 על נייבי
-          orange: '#FE9920',   // 5.25:1 על נייבי
-          base: '#FFFFFF',     // 11.25:1 על נייבי
-          muted: '#B8C4CA',    //  7.4:1 על נייבי
+        'accent-text': 'var(--accent-text)',
+        'teal-text': 'var(--teal-text)',
+        // טקסט על מילוי accent-text (כפתור ראשי): לבן במצב בהיר, כהה במצב כהה
+        'on-accent': 'var(--on-accent)',
+        'on-inverse': {
+          DEFAULT: '#FFFFFF',          // 11.3:1 על #273E47
+          muted: '#93AEB8',            // 4.8:1 על #273E47 (ink-muted של מצב כהה)
+          accent: '#FF9EB5',           // 5.8:1 על #273E47 (accent-text של מצב כהה)
+          teal: '#00D9C0',             // 6.3:1 על #273E47
         },
-
-        // ---- גשר ל-shadcn/ui ----
-        // מאפשר להריץ `npx shadcn-ui@latest init` בהמשך בלי לשבור כלום.
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
-        primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
-        },
-        secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
-        },
-        muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
-        },
-        accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
+        pattern: {
+          strand: '#3B5762',
+          turquoise: '#12938A',
+          fuchsia: '#914A66',
         },
       },
 
       fontFamily: {
-        // שם הסטודיו בלבד — Rubik SemiBold לפי מפרט הסימן (04)
-        logo: ['var(--font-rubik)', 'system-ui', 'sans-serif'],
-        // כותרות
-        display: ['var(--font-rubik)', 'system-ui', 'sans-serif'],
-        // טקסט גוף
-        sans: ['var(--font-heebo)', 'system-ui', 'sans-serif'],
+        // Rubik — כותרות, eyebrow; Heebo — טקסט רץ
+        display: ['Rubik', 'Heebo', 'system-ui', 'sans-serif'],
+        sans: ['Heebo', 'Rubik', 'system-ui', 'sans-serif'],
       },
 
-      backgroundImage: {
-        'brand-gradient':
-          'linear-gradient(135deg, #E75480 0%, #DE4F6E 100%)',
-        'brand-gradient-soft':
-          'linear-gradient(135deg, rgba(231,84,128,0.12) 0%, rgba(0,217,192,0.12) 100%)',
+      fontSize: {
+        // [גודל, { lineHeight, letterSpacing, fontWeight }] לפי tokens.json
+        display: ['34px', { lineHeight: '1.15', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'display-sm': ['25px', { lineHeight: '1.15', letterSpacing: '-0.01em', fontWeight: '600' }],
+        heading: ['26px', { lineHeight: '1.2', fontWeight: '600' }],
+        'heading-sm': ['21px', { lineHeight: '1.2', fontWeight: '600' }],
+        title: ['18px', { lineHeight: '1.3', fontWeight: '600' }],
+        eyebrow: ['12px', { lineHeight: '1.4', letterSpacing: '0.14em', fontWeight: '600' }],
+        lede: ['15.5px', { lineHeight: '1.65', fontWeight: '300' }],
+        body: ['14px', { lineHeight: '1.65', fontWeight: '300' }],
+        caption: ['12px', { lineHeight: '1.5', fontWeight: '400' }],
+      },
+
+      spacing: {
+        'space-xs': '8px',
+        'space-sm': '12px',
+        'space-md': '16px',
+        'space-lg': '24px',
+        'space-xl': '36px',
       },
 
       borderRadius: {
-        lg: '0.75rem',
-        xl: '1rem',
-        '2xl': '1.5rem',
+        sm: '10px',   // radius-sm: אריחים קטנים, תגיות
+        md: '14px',   // radius-md: כרטיסים
+        lg: '16px',   // radius-lg: פאנלים ומכולות
+        pill: '999px',
       },
 
       maxWidth: {

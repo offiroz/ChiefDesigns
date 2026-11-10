@@ -1,22 +1,19 @@
-import { SectionDecor } from '@/components/ui/SectionDecor'
+import { site } from '@/data/site'
 
 export function About() {
   return (
-    <section id="about" className="section relative overflow-hidden bg-white">
-      <SectionDecor variant="wave" />
-
-      <div className="container-content relative grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+    <section id="about" className="section">
+      <div className="container-content grid gap-space-xl lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>
           <p className="section-kicker">מי עומד מאחורי זה</p>
           <h2 className="section-title">אודות</h2>
 
-          {/* טקסט סגור בשלב 2 — מחליף את הנוסח הגנרי הישן */}
-          <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink-muted">
+          <div className="mt-space-sm space-y-space-sm text-lede text-ink">
             <p>
-              <strong className="font-semibold text-ink-navy">Chief Designs</strong>{' '}
-              הוא סטודיו עיצוב שמוביל אופיר בעצמו — מהשיחה הראשונה ועד השורה
-              האחרונה של קוד. כל פרויקט מקבל תשומת לב אישית, ולפי הצורך מצטרפת
-              רשת שותפים ומומחים שבניתי לאורך הדרך.
+              <strong className="font-medium">{site.name}</strong> הוא סטודיו
+              עיצוב שמוביל אופיר בעצמו — מהשיחה הראשונה ועד השורה האחרונה של
+              קוד. כל פרויקט מקבל תשומת לב אישית, ולפי הצורך מצטרפת רשת שותפים
+              ומומחים שבניתי לאורך הדרך.
             </p>
             <p>
               אנחנו גולשים על הגל של החדשנות: משלבים עיצוב קלאסי עם כלי AI
@@ -29,12 +26,26 @@ export function About() {
           </div>
         </div>
 
+        {/*
+          זמני: הסימן בגרסת הצבע על כרטיס בהיר, עד שתיכנס התמונה של אופיר.
+          דקורטיבי — השם כבר בטקסט.
+        */}
         <div
           aria-hidden="true"
-          className="hidden rounded-3xl bg-brand-gradient-soft p-12 lg:block"
+          className="card mx-auto flex w-full max-w-sm items-center justify-center p-space-xl lg:max-w-none"
         >
-          {/* TODO: תמונה של אופיר, או הלוגו בגרסה גדולה */}
-          <div className="aspect-square rounded-2xl bg-white/60" />
+          {/* במצב כהה הכרטיס כהה, ולכן הסימן עובר לגרסת on-dark */}
+          <picture className="flex w-full justify-center">
+            <source srcSet="/brand/chief-mark-on-dark.svg" media="(prefers-color-scheme: dark)" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/chief-mark-color.svg"
+              alt=""
+              width={240}
+              height={240}
+              className="h-auto w-1/2 max-w-[240px]"
+            />
+          </picture>
         </div>
       </div>
     </section>
