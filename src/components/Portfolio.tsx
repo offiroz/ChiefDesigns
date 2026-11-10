@@ -207,7 +207,19 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
       <div className="max-h-[88vh] overflow-y-auto">
         <div className="relative">
           <div className="relative h-[min(58vh,34rem)] bg-surface-page">
-            {current ? (
+            {current && 'video' in current && current.video ? (
+              /* סרטון: לא מתחיל לבד, ונטען רק כשלוחצים על נגן */
+              <video
+                key={current.video}
+                src={current.video}
+                poster={current.src}
+                controls
+                playsInline
+                preload="none"
+                aria-label={current.alt}
+                className="h-full w-full object-contain"
+              />
+            ) : current ? (
               <Image
                 key={current.src}
                 src={current.src}
@@ -262,12 +274,22 @@ function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
                     type="button"
                     onClick={() => setSlide(i)}
                     aria-pressed={i === slide}
-                    aria-label={`תמונה ${i + 1} מתוך ${slides.length}: ${g.alt}`}
+                    aria-label={`${'video' in g && g.video ? 'סרטון' : 'תמונה'} ${i + 1} מתוך ${slides.length}: ${g.alt}`}
                     className={`relative block h-14 w-20 overflow-hidden rounded-sm border-2 transition-colors ${
                       i === slide ? 'border-accent-text' : 'border-transparent hover:border-line'
                     }`}
                   >
                     <Image src={g.src} alt="" fill sizes="80px" className="object-cover" />
+                    {'video' in g && g.video && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 flex items-center justify-center bg-brand-navy/30"
+                      >
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </span>
+                    )}
                   </button>
                 </li>
               ))}

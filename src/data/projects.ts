@@ -1,7 +1,8 @@
 export type ProjectKind = 'client' | 'demo' | 'course' | 'project'
 
 /** תמונה בגלריה של חלון הפרויקט */
-export type GalleryItem = { src: string; alt: string; caption?: string }
+/* video: נתיב ל-mp4. אז src הוא פריים הפתיחה (poster) והתמונה הממוזערת */
+export type GalleryItem = { src: string; alt: string; caption?: string; video?: string }
 
 /** קישור החוצה מחלון הפרויקט (אתר חי, פרוטוטייפ) */
 export type ProjectLink = { label: string; href: string }
@@ -75,7 +76,7 @@ export type Project = {
  * ════════════════════════════════════════════════════════════════
  */
 export const projects: Project[] = [
-  /* לא מוצג: פוסטר בהשראת סרט של Marvel, עם שמות של שחקנים אמיתיים בקרדיטים. באתר מסחרי זה סיכון של זכויות יוצרים ושימוש בשם — ממתין להחלטה של אופיר. */
+  /* פרודיה על פוסטר של Marvel עם שמות של שחקנים אמיתיים בקרדיטים. אופיר אישר להציג (10.11.2026). */
   {
     id: "hulk-poster",
     title: "פוסטר סיום קורס פוטושופ",
@@ -91,7 +92,7 @@ export const projects: Project[] = [
     imageAlt: "פוסטר בסגנון סרט קולנוע: אופיר עוז כענק ירוק בלב רחוב עירוני, מעליו הכותרת The Incredible Hulk",
     href: null,
     featured: true,
-    approved: false
+    approved: true
   },
   {
     id: "axiom",
@@ -311,7 +312,7 @@ export const projects: Project[] = [
     featured: true,
     approved: true
   },
-  /* לא מוצג: בטיזרים מופיע אדם נוסף. לפני הצגה פומבית צריך את האישור שלו בכתב (כמו אישורי הלקוחות) — ממתין. */
+  /* אופיר אישר להציג (10.11.2026): ההסכמות של מי שמופיע בטיזרים קיימות. */
   {
     id: "social-video",
     title: "סושיאל וצילום",
@@ -328,6 +329,18 @@ export const projects: Project[] = [
     imageAlt: "שני פריימים מטיזרים אנכיים ופוסט 'מה אנחנו שמים בתיק?' של אלומות בעומר",
     gallery: [
       {
+        src: "/images/projects/social/poster-golden.webp",
+        alt: "טיזר: שירה מול מיקרופון באור שקיעה",
+        caption: "טיזר · Golden",
+        video: "/images/projects/social/teaser-golden.mp4"
+      },
+      {
+        src: "/images/projects/social/poster-balcony.webp",
+        alt: "טיזר: עמידה במרפסת מול נוף העיר",
+        caption: "טיזר · Balcony",
+        video: "/images/projects/social/teaser-balcony.mp4"
+      },
+      {
         src: "/images/projects/social/alumot-carousel.webp",
         alt: "קרוסלה של אלומות בעומר: מה אנחנו שמים בתיק?",
         caption: "אלומות בעומר · קרוסלה"
@@ -340,7 +353,7 @@ export const projects: Project[] = [
     ],
     href: null,
     featured: true,
-    approved: false
+    approved: true
   },
 ]
 
