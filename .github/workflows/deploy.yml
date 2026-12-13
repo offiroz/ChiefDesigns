@@ -9,7 +9,7 @@ name: Build & Deploy
 #  היא הצבעת ה-symlink לרילוז הקודם (ראה deploy/rollback.sh).
 #
 #  Secrets נדרשים (Settings → Secrets and variables → Actions):
-#    SSH_HOST        188.166.105.12
+#    SSH_HOST        השרת chief-designs-2026 (DigitalOcean)
 #    SSH_USER        deploy
 #    SSH_PORT        22          (אופציונלי, ברירת מחדל 22)
 #    SSH_PRIVATE_KEY המפתח הפרטי של deploy@ (ראה deploy/server-setup.md)
