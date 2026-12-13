@@ -42,7 +42,8 @@ OLD=()
 for f in /etc/nginx/sites-enabled/* /etc/nginx/conf.d/*.conf; do
   [ -e "$f" ] || continue
   [ "$(readlink -f "$f")" = "$CONF" ] && continue
-  names=$(grep -Eho 'server_name[^;]*' "$f" | sed 's/server_name//' | tr -s ' \t' '\n\n' | sed '/^$/d' | sort -u)
+  # רק ההנחיה server_name עצמה, לא המשתנה $server_name בתוך return
+  names=$(grep -Eho '(^|[{;[:space:]])server_name[[:space:]]+[^;]*' "$f" | sed -E 's/.*server_name[[:space:]]+//' | tr -s ' \t' '\n\n' | sed '/^$/d' | sort -u)
   echo "$names" | grep -Eqx '(www\.)?chiefdesigns\.co\.il' || continue
   other=$(echo "$names" | grep -Evx '(www\.)?chiefdesigns\.co\.il|_|[0-9.]+|\[?[0-9a-fA-F:]+\]?')
   [ -z "$other" ] || fail "$f also serves: $(echo $other)"
