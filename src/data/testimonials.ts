@@ -46,8 +46,8 @@ export const testimonials: Testimonial[] = [
     ],
     date: '13.10.2026',
     approved: true,
-    approvedAt: '13.10.2026',
-    approvedVia: 'מכתב המלצה בכתב, "לכל המעוניין"',
+    approvedAt: '13.12.2026',
+    approvedVia: 'מכתב המלצה בכתב + אישור העמותה לפרסום באתר',
   },
   {
     id: 'alumot',
@@ -68,7 +68,7 @@ export const testimonials: Testimonial[] = [
     date: '',
     approved: true,
     approvedAt: '13.12.2026',
-    approvedVia: 'מכתב המלצה בכתב, "לכל המעוניין"',
+    approvedVia: 'מכתב המלצה בכתב + אישור העמותה לפרסום באתר',
   },
 ]
 
